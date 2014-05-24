@@ -1,0 +1,1 @@
+It is recommended that you use the [Numpy/Scipy style guide](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)
