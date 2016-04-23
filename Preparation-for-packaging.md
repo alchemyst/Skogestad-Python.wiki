@@ -1,0 +1,1 @@
+At some point we want to package the functions we have developed here as a package on PyPI. This document details the steps that we should follow to do that.
