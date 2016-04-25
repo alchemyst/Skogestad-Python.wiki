@@ -88,7 +88,7 @@ Python projects using this scheme must conform to clauses 1-8 of the [semantic v
 * __Date based__: Recommended for projects with regular time based release cadence. Generally takes the format YEAR.MONTH.
 * __Serial__: Simplest form, consists a single number that is incremented with each release.
 
-[Other](https://python-packaging-user-guide.readthedocs.org/en/latest/distributing/#choosing-a-versioning-scheme), more complex, schemes do exist but the above mentioned scheme are most likely sufficient for the need of this project.
+[Other](https://python-packaging-user-guide.readthedocs.org/en/latest/distributing/#choosing-a-versioning-scheme), more complex, schemes do exist but the above mentioned scheme are most likely sufficient for the needs of this project.
 The choice of versioning scheme must be discussed with the author before implementation.
 #### 4. Testing
 Tests are required to ensure the package performs the way it should. The testing of the package must be included in the `setup()
@@ -107,7 +107,7 @@ skogestad/
     MANIFEST.in
 ```
 A test package is needed to run the tests on the package. The best way to run the tests, if unsure about what to use,
-is [Nose](https://nose.readthedocs.org/en/latest/). The testing must be incorperated into `setup() as follows:
+is [Nose](https://nose.readthedocs.org/en/latest/). The testing must be incorporated into `setup()` as follows:
 ```
 setup(
     ...
