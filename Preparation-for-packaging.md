@@ -3,7 +3,7 @@ At some point we want to package the functions we have developed here as a packa
 The following steps need to be completed:
 * Minimal package structure required.
 * Correct arguments for `setup()`.
-* Choose versioning scheme**.
+* Choose a versioning scheme.
 * Testing**
 * Improve documentation**.
 * Reduce project dependencies**.
@@ -75,3 +75,15 @@ packages=find_packages(),
 install_requires = [])
 ```
 The format above is not final and is only for illustration purposes.
+
+#### 3. Versioning Scheme
+Several different versioning schemes exist and use of these versioning schemes depend greatly on the needs of the project.
+All versioning schemes must comply with [PEP440](https://www.python.org/dev/peps/pep-0440/).
+The following schemes are most common:
+* __Semantic__: Recommended for new projects. Three part MAJOR.MINOR.MAINTENANCE scheme. This scheme makes it easy to use "compatible release" specifiers.
+Python projects using this scheme must conform to clauses 1-8 of the [semantic versioning](http://semver.org/) specifications.
+* __Date based__: Recommended for projects with regular time based release cadence. Generally takes the format YEAR.MONTH.
+* __Serial__: Simplest form, consists a single number that is incremented with each release.
+
+[Other](https://python-packaging-user-guide.readthedocs.org/en/latest/distributing/#choosing-a-versioning-scheme), more complex, schemes do exist but the above mentioned scheme are most likely sufficient for the need of this project.
+
