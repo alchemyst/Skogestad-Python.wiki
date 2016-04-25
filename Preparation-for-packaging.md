@@ -1,1 +1,77 @@
 At some point we want to package the functions we have developed here as a package on PyPI. This document details the steps that we should follow to do that.
+
+The following steps need to be completed:
+1. Minimal package structure required.
+2. Correct arguments for `setup()`.
+3. Choose versioning scheme**.
+4. Testing**
+5. Improve documentation**.
+6. Reduce project dependencies**.
+7. Clean repository**.
+8. Licensing**
+
+** Description to be added.
+
+
+
+#### 1. Package Structure
+The package must conform to the required PyPI structure before it can be published. This section discusses the files and structure needed to comply with the minimum requirements.
+
+####1.1	Initial files
+#####1.1.1	setup.py
+Perhaps the most important file in the distribution, the `setup.py` file is used to install the distribution onto the user’s computer. This file is also used for the configuration of various aspects of the distribution.
+
+#####1.1.2	setup.cfg
+This is and ini file that contains the default options that are used in the `setup.py` commands.
+
+#####1.1.3	README.rst
+This is the readme file for the project, although not strictly required it gives information on the projects and goals of the project. The most common file format is reStructuredText using the `.rst` extension. This file is also automatically rendered by pages like GitHub.
+
+##### 1.1.4 MANIFEST.in
+This file is only needed in cases where `python setup.py sdist (or bdist_wheel)` don't automatically include certain files.
+For details on writing a `MANIFEST.in` file see this [MANIFEST.in](https://docs.python.org/2/distutils/sourcedist.html#the-manifest-in-template) template.
+
+##### 1.1.5 Package folder
+Common practise dictates that all the python modules and packages be included in a single top-level package with the same name as the project.
+
+The minimal structure of the initial files must look like the following:
+```
+skogestad/
+    skogestad/
+        __init__.py
+    setup.py
+    setup.cfg
+    README.rst
+    MANIFEST.in
+```
+
+#### 2. `setup()` args
+The `setup.py` file contains a global `setup()` function. The arguments of this function define specific details of the project.
+The `setup` function is imported from `setuptools`. The arguments to `setup` are the following:
+* __name__: This is the name that will be used to import the project. The name in this case is `skogestad`.
+* __version__: Gives the current version of the project.
+* __description__: Short description of the project.
+* __url__: Homepage for the project. In this case the [GitHub](https://github.com/alchemyst/Skogestad-Python) repository.
+* __author__: Gives the author name.
+* __author_email__: Contact detail.
+* __license__: Provides details about the project license.
+* __packages__: All the directories contained within the project. 'setuptools.find_packages' can be used to automatically find all packages.
+* __install_requires__: This key word specifies the package dependencies, e.g `numpy`.
+
+The arguments listed above are the most important for this project, for a full list please see the `setuptools` [documentation](https://setuptools.readthedocs.org/en/latest/setuptools.html).
+The `setup.py` file will have the following format:
+```
+from setuptools import setup, find_packages
+
+setup(
+name='skogestad',
+version='',
+description='source code for skogestad book',
+url='https://github.com/alchemyst/Skogestad-Python',
+author='',
+author_email='',
+license='',
+packages=find_packages(),
+install_requires = [])
+```
+The format above is not final and is only for illustration purposes.
