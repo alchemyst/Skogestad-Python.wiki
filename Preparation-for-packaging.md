@@ -4,11 +4,12 @@ The following steps need to be completed:
 * Minimal package structure required.
 * Correct arguments for `setup()`.
 * Choose a versioning scheme.
-* Testing**
+* Testing
 * Improve documentation**.
 * Reduce project dependencies**.
 * Clean repository**.
 * Licensing**
+* Packaging the project.**
 
 ** Description to be added.
 
@@ -55,7 +56,8 @@ The `setup` function is imported from `setuptools`. The arguments to `setup` are
 * __author__: Gives the author name.
 * __author_email__: Contact detail.
 * __license__: Provides details about the project license.
-* __packages__: All the directories contained within the project. 'setuptools.find_packages' can be used to automatically find all packages.
+* __packages__: All the directories contained within the project. 'setuptools.find_packages' can be used to automatically find all packages. Manual specification nust conform to
+[PEP 508](https://www.python.org/dev/peps/pep-0508/).
 * __install_requires__: This key word specifies the package dependencies, e.g `numpy`.
 
 The arguments listed above are the most important for this project, for a full list please see the `setuptools` [documentation](https://setuptools.readthedocs.org/en/latest/setuptools.html).
@@ -64,21 +66,22 @@ The `setup.py` file will have the following format:
 from setuptools import setup, find_packages
 
 setup(
-name='skogestad',
-version='',
-description='source code for skogestad book',
-url='https://github.com/alchemyst/Skogestad-Python',
-author='',
-author_email='',
-license='',
-packages=find_packages(),
-install_requires = [])
+    name='skogestad',
+    version='',
+    description='source code for skogestad book',
+    url='https://github.com/alchemyst/Skogestad-Python',
+    author='',
+    author_email='',
+    license='',
+    packages=find_packages(),
+    install_requires = []
+)
 ```
 The format above is not final and is only for illustration purposes.
 
 #### 3. Versioning Scheme
 Several different versioning schemes exist and use of these versioning schemes depend greatly on the needs of the project.
-All versioning schemes must comply with [PEP440](https://www.python.org/dev/peps/pep-0440/).
+All versioning schemes must comply with [PEP 440](https://www.python.org/dev/peps/pep-0440/).
 The following schemes are most common:
 * __Semantic__: Recommended for new projects. Three part MAJOR.MINOR.MAINTENANCE scheme. This scheme makes it easy to use "compatible release" specifiers.
 Python projects using this scheme must conform to clauses 1-8 of the [semantic versioning](http://semver.org/) specifications.
@@ -86,4 +89,32 @@ Python projects using this scheme must conform to clauses 1-8 of the [semantic v
 * __Serial__: Simplest form, consists a single number that is incremented with each release.
 
 [Other](https://python-packaging-user-guide.readthedocs.org/en/latest/distributing/#choosing-a-versioning-scheme), more complex, schemes do exist but the above mentioned scheme are most likely sufficient for the need of this project.
+The choice of versioning scheme must be discussed with the author before implementation.
+#### 4. Testing
+Tests are required to ensure the package performs the way it should. The testing of the package must be included in the `setup()
+` arguments in `setup.py`. The tests will also have their own subdirectory to prevent unnecessary clutter in the main directory.
 
+The directory structure will now include a tests folder as displayed below:
+```
+skogestad/
+    skogestad/
+        __init__.py
+    tests/
+        __init__.py
+    setup.py
+    setup.cfg
+    README.rst
+    MANIFEST.in
+```
+A test package is needed to run the tests on the package. The best way to run the tests, if unsure about what to use,
+is [Nose](https://nose.readthedocs.org/en/latest/). The testing must be incorperated into `setup() as follows:
+```
+setup(
+    ...
+    test_suite='nose.collector',
+    tests_require=['nose'],
+    ...
+)
+```
+
+To run the tests use the command `python setup.py test`.
