@@ -43,7 +43,7 @@ The Python build system creates a number of intermediary files that should not b
 /dist/
 
 # Python eqq metadata
-/8*.egg-info
+/*.egg-info
 ```
 The minimal structure of the initial files must look like the following:
 ```
