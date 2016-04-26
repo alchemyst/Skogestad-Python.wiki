@@ -16,23 +16,35 @@ The following steps need to be completed:
 #### 1. Package Structure
 The package must conform to the required PyPI structure before it can be published. This section discusses the files and structure needed to comply with the minimum requirements.
 
-####1.1	Initial files
-#####1.1.1	setup.py
+#####1.1	setup.py
 Perhaps the most important file in the distribution, the `setup.py` file is used to install the distribution onto the user’s computer. This file is also used for the configuration of various aspects of the distribution.
 
-#####1.1.2	setup.cfg
+#####1.2	setup.cfg
 This is and ini file that contains the default options that are used in the `setup.py` commands.
 
-#####1.1.3	README.rst
+#####1.3	README.rst
 This is the readme file for the project, although not strictly required it gives information on the projects and goals of the project. The most common file format is reStructuredText using the `.rst` extension. This file is also automatically rendered by pages like GitHub.
 
-##### 1.1.4 MANIFEST.in
+##### 1.4 MANIFEST.in
 This file is only needed in cases where `python setup.py sdist (or bdist_wheel)` don't automatically include certain files.
 For details on writing a `MANIFEST.in` file see this [MANIFEST.in](https://docs.python.org/2/distutils/sourcedist.html#the-manifest-in-template) template.
 
-##### 1.1.5 Package folder
+##### 1.5 Package folder
 Common practise dictates that all the python modules and packages be included in a single top-level package with the same name as the project.
 
+##### 1.6 `.gitignore`
+The Python build system creates a number of intermediary files that should not be committed to the repository. The
+`.gitignore` file removes these files from the available files to add to git. The `.gitignore` will typically look as follows:
+```
+# compiled python modules
+*.pyc
+
+# Setuptools distribustion folder
+/dist/
+
+# Python eqq metadata
+/8*.egg-info
+```
 The minimal structure of the initial files must look like the following:
 ```
 skogestad/
