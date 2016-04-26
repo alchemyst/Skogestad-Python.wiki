@@ -188,7 +188,7 @@ skogestad/
     README.rst
     MANIFEST.in
 ```
-Here the files are oginised in the following way:
+Here the files are organised in the following way:
 * `skogestad`: Contains `utils.py` and `utilsplot.py`.
 * `tests`: Contains all the test scripts.
 * `examples`: Code for the worked examples.
