@@ -182,4 +182,11 @@ Here the files are oginised in the following way:
 Any other scripts in the repository must be either removed or reclassified to fit into one of the above mentioned folders.
 A problem that might arise from the structure is running of example code is `skogestad` is not installed on the user's computer.
 This can be fixed by using [PyCharm](https://www.jetbrains.com/pycharm/) IDE, adding the file to environmental variables in Windows or
-using the `sys.path.append('path/to/folder')` command at the beginning of a script.
+adding the following lines at the beginning of a script when using other IDEs.
+```
+import sys
+
+sys.path.append('path/to/folder')
+```
+
+It is important to add an empty `__init__.py` file to the root level of the folder to enable python to detect the contents of the folder.
