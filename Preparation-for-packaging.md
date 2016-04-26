@@ -1,15 +1,17 @@
 At some point we want to package the functions we have developed here as a package on PyPI. This document details the steps that we should follow to do that.
 
 The following steps need to be completed:
-* Minimal package structure required.
-* Correct arguments for `setup()`.
-* Choose a versioning scheme.
-* Testing
-* Improve documentation**.
-* Reduce project dependencies**.
-* Clean repository**.
-* Licensing**
-* Packaging the project.**
+<ol>
+    <li> Minimal package structure required.</li>
+    <li>Correct arguments for `setup()`.</li>
+    <li>Choose a versioning scheme.</li>
+    <li>Testing</li>
+    <li>Improve documentation.</li>
+    <li>Reduce project dependencies**.</li>
+    <li>Clean repository**.</li>
+    <li>Licensing**</li>
+    <li>Packaging the project.**</li>
+</ol>
 
 ** Description to be added.
 
@@ -118,3 +120,9 @@ setup(
 ```
 
 To run the tests use the command `python setup.py test`.
+
+#### 5. Documentation
+The project's [documentation](https://skogestad-python.readthedocs.org/en/latest/) must be expanded and completed before the publication of the project on PyPI.
+It is recommended that the documents be setup according to the [Numpy/Scipy](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt) style guide.
+It is also important for the function docstring to be complete and checked for spelling mistakes.
+
