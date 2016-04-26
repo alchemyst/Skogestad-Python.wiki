@@ -4,10 +4,10 @@ The following steps need to be completed:
 * Minimal package structure required.
 * Correct arguments for `setup()`.
 * Choose a versioning scheme.
-* Testing</li>
-* Improve documentation.</li>
-* Reduce project dependencies**.
-* Clean repository**.
+* Testing
+* Improve documentation.
+* Reduce project dependencies.
+* Clean repository.
 * Licensing**
 * Packaging the project.**
 
@@ -42,6 +42,7 @@ skogestad/
     setup.cfg
     README.rst
     MANIFEST.in
+    .gitignore
 ```
 
 #### 2. `setup()` args
@@ -103,6 +104,7 @@ skogestad/
     setup.cfg
     README.rst
     MANIFEST.in
+    .gitignore
 ```
 A test package is needed to run the tests on the package. The best way to run the tests, if unsure about what to use,
 is [Nose](https://nose.readthedocs.org/en/latest/). The testing must be incorporated into `setup()` as follows:
@@ -122,3 +124,50 @@ The project's [documentation](https://skogestad-python.readthedocs.org/en/latest
 It is recommended that the documents be setup according to the [Numpy/Scipy](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt) style guide.
 It is also important for the function docstring to be complete and checked for spelling mistakes.
 
+#### 6. Project Dependencies
+The end goal of this task is to have the least amount of project dependencies. Theses dependencies are specified in `setup()`
+by using the `install_requires` argument. The reason for reducing the number of dependencies is ease of maintenance. If a project
+depends on some feature of e.g `sympy` and in a new release `sympy` developers decide to remove that specific feature the project
+will no longer function properly. The places and ways the code can fail increases with the number of dependencies the project has.
+Trying to keep track of all the different changes of each dependency makes life hard for the project developer.
+A module that can be considered as part of the core structure of the project such as `numpy` does not have to be removed. Adding a
+dependency can only be justified if a large part of that module is used for various tasks in the project, otherwise it has to be
+removed.
+
+#### 7. Repository Cleanup
+The current state of the repository in terms of organisation is not good. Several files in the repository have been accidentaly
+added by previous students and must be removed or reclassified. The end goal is to have a structured scheme where only the
+install and configuration files are not inside a subdirectory. A possible format might look like the following:
+```
+skogestad/
+    skogestad/
+        __init__.py
+        ...
+    tests/
+        __init__.py
+        ...
+    examples/
+        __init__.py
+        ...
+    figures/
+        __init__.py
+        ...
+    chapters/
+        __init__.py
+        ...
+    setup.py
+    setup.cfg
+    README.rst
+    MANIFEST.in
+```
+Here the files are oginised in the following way:
+* `skogestad`: Contains `utils.py` and `utilsplot.py`.
+* `tests`: Contains all the test scripts.
+* `examples`: Code for the worked examples.
+* `figures`: Code generating certain figures in the book.
+* `chapters`: Any code pertaining to a specific chapter.
+
+Any other scripts in the repository must be either removed or reclassified to fit into one of the above mentioned folders.
+A problem that might arise from the structure is running of example code is `skogestad` is not installed on the user's computer.
+This can be fixed by using [PyCharm](https://www.jetbrains.com/pycharm/) IDE, adding the file to environmental variables in Windows or
+using the `sys.path.append('path/to/folder')` command at the beginning of a script.
