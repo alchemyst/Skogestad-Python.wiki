@@ -110,8 +110,10 @@ The directory structure will now include a tests folder as displayed below:
 skogestad/
     skogestad/
         __init__.py
+        ...
     tests/
         __init__.py
+        ...
     setup.py
     setup.cfg
     README.rst
@@ -189,4 +191,5 @@ import sys
 sys.path.append('path/to/folder')
 ```
 
-It is important to add an empty `__init__.py` file to the root level of the folder to enable python to detect the contents of the folder.
+It is important to add an empty `__init__.py` file to the root level of the folder to enable python to detect the contents of the folder
+when using the above method.
