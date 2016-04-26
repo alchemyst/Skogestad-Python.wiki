@@ -1,21 +1,17 @@
 At some point we want to package the functions we have developed here as a package on PyPI. This document details the steps that we should follow to do that.
 
 The following steps need to be completed:
-<ol>
-    <li> Minimal package structure required.</li>
-    <li>Correct arguments for `setup()`.</li>
-    <li>Choose a versioning scheme.</li>
-    <li>Testing</li>
-    <li>Improve documentation.</li>
-    <li>Reduce project dependencies**.</li>
-    <li>Clean repository**.</li>
-    <li>Licensing**</li>
-    <li>Packaging the project.**</li>
-</ol>
+* Minimal package structure required.
+* Correct arguments for `setup()`.
+* Choose a versioning scheme.
+* Testing</li>
+* Improve documentation.</li>
+* Reduce project dependencies**.
+* Clean repository**.
+* Licensing**
+* Packaging the project.**
 
 ** Description to be added.
-
-
 
 #### 1. Package Structure
 The package must conform to the required PyPI structure before it can be published. This section discusses the files and structure needed to comply with the minimum requirements.
