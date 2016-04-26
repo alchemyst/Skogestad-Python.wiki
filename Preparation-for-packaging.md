@@ -33,16 +33,16 @@ For details on writing a `MANIFEST.in` file see this [MANIFEST.in](https://docs.
 Common practise dictates that all the python modules and packages be included in a single top-level package with the same name as the project.
 
 ##### 1.6 `.gitignore`
-The Python build system creates a number of intermediary files that should not be committed to the repository. The
+The Python build system creates a number of intermediate files that should not be committed to the repository. The
 `.gitignore` file removes these files from the available files to add to git. The `.gitignore` will typically look as follows:
 ```
-# compiled python modules
+# Compiled python modules
 *.pyc
 
-# Setuptools distribustion folder
+# Setuptools distribution folder
 /dist/
 
-# Python eqq metadata
+# Python egg metadata
 /*.egg-info
 ```
 The minimal structure of the initial files must look like the following:
@@ -146,10 +146,24 @@ will no longer function properly. The places and ways the code can fail increase
 Trying to keep track of all the different changes of each dependency makes life hard for the project developer.
 A module that can be considered as part of the core structure of the project such as `numpy` does not have to be removed. Adding a
 dependency can only be justified if a large part of that module is used for various tasks in the project, otherwise it has to be
-removed.
+removed. The current project dependencies include:
+```
+control
+future
+matplotlib
+numpy
+scipy
+sympy
+mock
+numpydoc
+```
+
+`numpy`, `scipy` and `matplotlib` are core calculation and plotting libraries, `future` is used for cross-version compatibility and
+`numpydoc` along with `mock` is used for the documentation. Therefore the dependency on `sympy` and `control` must be reduced and if possible
+totally be removed.
 
 #### 7. Repository Cleanup
-The current state of the repository in terms of organisation is not good. Several files in the repository have been accidentaly
+The current state of the repository in terms of organisation is not good. Several files in the repository have been accidentally
 added by previous students and must be removed or reclassified. The end goal is to have a structured scheme where only the
 install and configuration files are not inside a subdirectory. A possible format might look like the following:
 ```
