@@ -8,10 +8,9 @@ The following steps need to be completed:
 * Improve documentation.
 * Reduce project dependencies.
 * Clean repository.
-* Licensing**
-* Packaging the project.**
+* Licensing
+* Packaging the project.
 
-** Description to be added.
 
 #### 1. Package Structure
 The package must conform to the required PyPI structure before it can be published. This section discusses the files and structure needed to comply with the minimum requirements.
@@ -207,3 +206,62 @@ sys.path.append('path/to/folder')
 
 It is important to add an empty `__init__.py` file to the root level of the folder to enable python to detect the contents of the folder
 when using the above method.
+
+#### 8. Licensing
+The project will most likely be licensed using a open-source licence. [Open-source licenses](https://en.wikipedia.org/wiki/Open-source_license)
+make it easy for others to contribute to the project. It also allows for the author to get some recognition for his work.
+Licensing grants the users of the project specific permissions. Two of the most common licenses are:
+* __General Public License (GPL)__: It grants the user permission to copy the software, freely distribute, sell and modify
+the software in anyway. For more information see this [page](http://openacs.org/about/licensing/open-source-licensing).
+* __MIT License__: This is the shortest and broadest license. The only restriction of this license is that the software must be
+accompanied by the license agreement. For the actual license see this [page](https://opensource.org/licenses/mit-license.php)
+
+Many more licenses are available for a full list see [Open Source Initiative's](https://opensource.org/licenses/alphabetical) licenses page.
+For more information on choosing a license see the following links:
+* [Creative Commons](https://creativecommons.org/licenses/)
+* [Open Source Initiative](https://opensource.org/licenses)
+* Choose an [open-source license](http://choosealicense.com/)
+* Smashing Magazine [article](https://www.smashingmagazine.com/2010/03/a-short-guide-to-open-source-and-similar-licenses/)
+
+The license file must be included as a text file in the root directory of the project as follows:
+```
+skogestad/
+    ...
+    License.txt
+    setup.py
+    ...
+```
+NOTE: This is only required for the MIT license.
+
+To indicate the license in `setup()` (required) use the following argument:
+```
+setup(
+    ...
+    license='License name'
+    ...
+```
+
+#### 9. Final Packaging
+#####9.1 Source Distribution
+To install the package from PyPI a distribution must be created. The minimal requirement is a [Source Distribution](https://python-packaging-user-guide.readthedocs.org/en/latest/glossary/#term-source-distribution-or-sdist)
+This is known as a unbuilt package and requires an additional build step when installed using `pip`.
+
+#####9.2 Built Distribution
+This package can be installed without going through the initial build step. This can be achieved by creating a wheel for the
+project. A wheel is a built package and has a substantially faster install time for the end user. There are three types
+of wheels for python projects:
+* __Universal wheel__: For pure python projects that natively support both Python 2 and 3.
+* __Pure Python Wheel__: For pure python projects that do not natively support both Python 2 and 3.
+* __Platform Wheel__: For python projects containing compiled extensions.
+
+Since this project natively supports Python 2 and 3 a universal wheel will be used. To build a Universal wheel use the following command:
+```
+python setup.py bdist_wheel --universal
+```
+The `--univeral` flag can also be permanently enabled in `setup.cfg`:
+```
+[bdist_wheel]
+universal=1
+```
+
+
