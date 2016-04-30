@@ -1,39 +1,40 @@
 At some point we want to package the functions we have developed here as a package on PyPI. This document details the steps that we should follow to do that.
 
-The following steps need to be completed:
-* Minimal package structure required.
-* Correct arguments for `setup()`.
-* Choose a versioning scheme.
+The following points need to be addressed:
+* Minimal package structure requirements
+* Correct arguments for `setup()`
+* Choose a versioning scheme
 * Testing
-* Improve documentation.
-* Reduce project dependencies.
-* Clean repository.
+* Documentation
+* Project dependencies
+* Clean repository
 * Licensing
-* Packaging the project.
+* Project packaging
 
 
 #### 1. Package Structure
 The package must conform to the required PyPI structure before it can be published. This section discusses the files and structure needed to comply with the minimum requirements.
 
-#####1.1	setup.py
+#####1.1 `setup.py`
 Perhaps the most important file in the distribution, the `setup.py` file is used to install the distribution onto the user’s computer. This file is also used for the configuration of various aspects of the distribution.
 
-#####1.2	setup.cfg
+#####1.2 `setup.cfg`
 This is a file that contains the default options that are used in the `setup.py` commands.
 
-#####1.3	README.rst
-This is the readme file for the project, although not strictly required it gives information on the goals of the project. The most common file format is reStructuredText using the `.rst` extension. This file is also automatically rendered by pages like GitHub.
+#####1.3 `README.rst`
+This is the readme file for the project, although not strictly required it gives information on the goals of the project. The most common file format is reStructuredText using the `.rst` extension.
+This file is also automatically rendered by pages like GitHub.
 
-##### 1.4 MANIFEST.in
-This file is only needed in cases where `python setup.py sdist (or bdist_wheel)` don't automatically include certain files non-install files.
+##### 1.4 `MANIFEST.in`
+This file is only needed in cases where `python setup.py sdist (or bdist_wheel)` doesn't automatically include certain non-install files.
 For details on writing a `MANIFEST.in` file see this [MANIFEST.in](https://docs.python.org/2/distutils/sourcedist.html#the-manifest-in-template) template.
 
 ##### 1.5 Package Folder
-Common practise dictates that all the python modules and packages be included in a single top-level package with the same name as the project.
+Common practice dictates that all the python modules and packages should be included in a single top-level package with the same name as the project.
 
 ##### 1.6 `.gitignore`
 The Python build system creates a number of intermediate files that should not be included in commits to the repository. The
-`.gitignore` file removes these files from the changelist. The `.gitignore` will typically look as follows:
+`.gitignore` file removes these files from the change list. The `.gitignore` will typically looks as follows:
 ```
 # Compiled python modules
 *.pyc
@@ -64,8 +65,8 @@ The `setup.py` file contains a global `setup()` function.`setup` is imported fro
 * __version__: Gives the current version of the project.
 * __description__: Short description of the project.
 * __url__: Homepage for the project. In this case the [GitHub](https://github.com/alchemyst/Skogestad-Python) repository.
-* __author__: Gives the author name.
-* __author_email__: Contact detail.
+* __author__: Gives the author's name.
+* __author_email__: Contact details of the author.
 * __license__: Provides details about the project license.
 * __packages__: All the directories contained within the project. 'setuptools.find_packages' can be used to automatically find all packages. Manual specification must conform to
 [PEP 508](https://www.python.org/dev/peps/pep-0508/).
@@ -97,15 +98,16 @@ The following schemes are most common:
 * __Semantic__: Recommended for new projects. Three part MAJOR.MINOR.MAINTENANCE scheme. This scheme makes it easy to use "compatible release" specifiers.
 Python projects using this scheme must conform to clauses 1-8 of the [semantic versioning](http://semver.org/) specifications.
 * __Date based__: Recommended for projects with regular time based release cadence. Generally takes the format YEAR.MONTH.
-* __Serial__: Simplest form, consists a single number that is incremented with each release.
+* __Serial__: Simplest form that consists a single number that is incremented with each release.
 
-[Other](https://python-packaging-user-guide.readthedocs.org/en/latest/distributing/#choosing-a-versioning-scheme), more complex, schemes do exist but the above mentioned scheme are most likely sufficient for the needs of this project.
-The choice of versioning scheme must be discussed with the author before implementation.
+[Other](https://python-packaging-user-guide.readthedocs.org/en/latest/distributing/#choosing-a-versioning-scheme), more complex, schemes
+do exist but the above mentioned schemes are most likely sufficient for the needs of this project.
+The choice of the versioning scheme must be discussed with the author before implementation.
 #### 4. Testing
 Tests are required to ensure the package performs the way it is intended. The testing of the package must be included in the `setup()
 ` arguments in `setup.py`. The tests will also have their own subdirectory to prevent unnecessary clutter in the main directory.
 
-The directory structure will now include a tests folder as displayed below:
+The directory structure will now include a `tests` folder as displayed below:
 ```
 skogestad/
     skogestad/
@@ -139,11 +141,11 @@ It is recommended that the documentation be setup according to the [Numpy/Scipy]
 It is also important for the function docstrings to be complete and checked for spelling mistakes.
 
 #### 6. Project Dependencies
-The end goal of this task is to have the least amount of project dependencies. Theses dependencies are specified in `setup()`
-by using the `install_requires` argument. The reason for reducing the number of dependencies is ease of maintenance. If a project
+The end goal of this task is to have the least amount of project dependencies. These dependencies are specified in `setup()`
+by using the `install_requires` argument. The reason for reducing the number of dependencies is mainly ease of maintenance. If a project
 depends on some feature of e.g `sympy` and in a new release `sympy` developers decide to remove that specific feature the project
-will no longer function properly. The places and ways the code can fail increases with the number of dependencies the project has.
-Trying to keep track of all the different changes of each dependency makes life hard for the project developer.
+will no longer function properly. The possibility of the code failing increases with the number of dependencies the project has.
+Trying to keep track of all the different changes of each dependency makes it difficult for the project developer to maintain the project's source code.
 A module that can be considered as part of the core structure of the project such as `numpy` does not have to be removed. Adding a
 dependency can only be justified if a large part of that module is used for various tasks in the project, otherwise it must be
 removed. The current project dependencies include:
@@ -158,7 +160,7 @@ mock
 numpydoc
 ```
 
-`numpy`, `scipy` and `matplotlib` are core calculation and plotting libraries, `future` is used for cross-version compatibility and
+`numpy`, `scipy` and `matplotlib` are core calculation and plotting libraries; `future` is used for cross-version compatibility and
 `numpydoc` along with `mock` is used for the documentation. Therefore the dependency on `sympy` and `control` must be reduced and if possible
 totally be removed.
 
@@ -209,7 +211,7 @@ It is important to add an empty `__init__.py` file to the root level of the fold
 when using the above method.
 
 #### 8. Licensing
-The project will most likely be licensed using a open-source licence. [Open-source licenses](https://en.wikipedia.org/wiki/Open-source_license)
+The project will most likely be licensed using an open-source license. [Open-source licenses](https://en.wikipedia.org/wiki/Open-source_license)
 make it easy for others to contribute to the project. It also allows for the author to get some recognition for his work.
 Licensing grants the users of the project specific permissions. Two of the most common licenses are:
 * __General Public License (GPL)__: It grants the user permission to copy the software, freely distribute, sell and modify
@@ -245,7 +247,8 @@ setup(
 #### 9. Final Packaging
 #####9.1 Source Distribution
 To install the package from PyPI a distribution must be created. The minimal requirement is a [Source Distribution](https://python-packaging-user-guide.readthedocs.org/en/latest/glossary/#term-source-distribution-or-sdist)
-This is known as a unbuilt package and requires an additional build step when installed using `pip`.
+of the project.
+This is known as an unbuilt package and requires an additional build step when installed using `pip`.
 
 #####9.2 Built Distribution
 This package can be installed without going through the initial build step. This can be achieved by creating a wheel for the
@@ -266,7 +269,7 @@ universal=1
 ```
 
 #### Final Comments
-The description given above can be used to comply with the minimum requirements in order to publish the project on PyPI.
+The descriptions given above can be used to comply with the minimum requirements in order to publish the project on PyPI.
 For more information please see the following pages:
 * [Python Packaging User Guide](https://python-packaging-user-guide.readthedocs.org/en/latest/)
 * [How to Package Your Python Code](https://python-packaging.readthedocs.org/en/latest/index.html)
