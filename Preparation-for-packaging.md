@@ -12,27 +12,27 @@ The following points need to be addressed:
 * Project packaging
 
 
-#### 1. Package Structure
+# 1. Package Structure
 The package must conform to the required PyPI structure before it can be published. This section discusses the files and structure needed to comply with the minimum requirements.
 
-##### 1.1 `setup.py`
+## 1.1 `setup.py`
 Perhaps the most important file in the distribution, the `setup.py` file is used to install the distribution onto the user’s computer. This file is also used for the configuration of various aspects of the distribution.
 
-##### 1.2 `setup.cfg`
+## 1.2 `setup.cfg`
 This is a file that contains the default options that are used in the `setup.py` commands.
 
-##### 1.3 `README.rst`
+## 1.3 `README.rst`
 This is the readme file for the project, although not strictly required it gives information on the goals of the project. The most common file format is reStructuredText using the `.rst` extension.
 This file is also automatically rendered by pages like GitHub.
 
-##### 1.4 `MANIFEST.in`
+## 1.4 `MANIFEST.in`
 This file is only needed in cases where `python setup.py sdist (or bdist_wheel)` doesn't automatically include certain non-install files.
 For details on writing a `MANIFEST.in` file see this [MANIFEST.in](https://docs.python.org/2/distutils/sourcedist.html#the-manifest-in-template) template.
 
-##### 1.5 Package Folder
+## 1.5 Package Folder
 Common practice dictates that all the python modules and packages should be included in a single top-level package with the same name as the project.
 
-##### 1.6 `.gitignore`
+## 1.6 `.gitignore`
 The Python build system creates a number of intermediate files that should not be included in commits to the repository. The
 `.gitignore` file removes these files from the change list. The `.gitignore` will typically looks as follows:
 ```
@@ -45,7 +45,7 @@ The Python build system creates a number of intermediate files that should not b
 # Python egg metadata
 /*.egg-info
 ```
-##### 1.7 Minimal Structure
+## 1.7 Minimal Structure
 The minimal structure of the initial files must look like the following:
 ```
 skogestad/
@@ -59,7 +59,7 @@ skogestad/
     .gitignore
 ```
 
-#### 2. `setup()` args
+# 2. `setup()` args
 The `setup.py` file contains a global `setup()` function.`setup` is imported from `setuptools`. The most important arguments to `setup` are the following:
 * __name__: This is the name that will be used to import the project. The name in this case is `skogestad`.
 * __version__: Gives the current version of the project.
@@ -91,7 +91,7 @@ setup(
 ```
 The format above is not final and is only for illustration purposes.
 
-#### 3. Versioning Scheme
+# 3. Versioning Scheme
 Several different versioning schemes exist and the use of these versioning schemes depend greatly on the needs of the project.
 All versioning schemes must comply with [PEP 440](https://www.python.org/dev/peps/pep-0440/).
 The following schemes are most common:
@@ -103,7 +103,8 @@ Python projects using this scheme must conform to clauses 1-8 of the [semantic v
 [Other](https://python-packaging-user-guide.readthedocs.org/en/latest/distributing/#choosing-a-versioning-scheme), more complex, schemes
 do exist but the above mentioned schemes are most likely sufficient for the needs of this project.
 The choice of the versioning scheme must be discussed with the author before implementation.
-#### 4. Testing
+
+# 4. Testing
 Tests are required to ensure the package performs the way it is intended. The testing of the package must be included in the `setup()
 ` arguments in `setup.py`. The tests will also have their own subdirectory to prevent unnecessary clutter in the main directory.
 
@@ -135,12 +136,12 @@ setup(
 
 To run the tests use the command `python setup.py test`.
 
-#### 5. Documentation
+# 5. Documentation
 The project's [documentation](https://skogestad-python.readthedocs.org/en/latest/) must be expanded and completed before the publication of the project on PyPI.
 It is recommended that the documentation be setup according to the [Numpy/Scipy](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt) style guide.
 It is also important for the function docstrings to be complete and checked for spelling mistakes.
 
-#### 6. Project Dependencies
+# 6. Project Dependencies
 The end goal of this task is to have the least amount of project dependencies. These dependencies are specified in `setup()`
 by using the `install_requires` argument. The reason for reducing the number of dependencies is mainly ease of maintenance. If a project
 depends on some feature of e.g `sympy` and in a new release `sympy` developers decide to remove that specific feature the project
@@ -164,7 +165,7 @@ numpydoc
 `numpydoc` along with `mock` is used for the documentation. Therefore the dependency on `sympy` and `control` must be reduced and if possible
 totally be removed.
 
-#### 7. Repository Cleanup
+# 7. Repository Cleanup
 The current state of the repository in terms of organisation is not good. Several files in the repository have been accidentally
 added by previous students and must be removed or reclassified. The end goal is to have a structured scheme where only the
 install and configuration files are not inside a subdirectory. A possible format might look like the following:
@@ -210,7 +211,7 @@ sys.path.append('path/to/folder')
 It is important to add an empty `__init__.py` file to the root level of the folder to enable python to detect the contents
 when using the above method.
 
-#### 8. Licensing
+# 8. Licensing
 The project will most likely be licensed using an open-source license. [Open-source licenses](https://en.wikipedia.org/wiki/Open-source_license)
 make it easy for others to contribute to the project. It also allows for the author to get some recognition for his work.
 Licensing grants the users of the project specific permissions. Two of the most common licenses are:
@@ -244,13 +245,13 @@ setup(
     ...
 ```
 
-#### 9. Final Packaging
-#####9.1 Source Distribution
+# 9. Final Packaging
+## 9.1 Source Distribution
 To install the package from PyPI a distribution must be created. The minimal requirement is a [Source Distribution](https://python-packaging-user-guide.readthedocs.org/en/latest/glossary/#term-source-distribution-or-sdist)
 of the project.
 This is known as an unbuilt package and requires an additional build step when installed using `pip`.
 
-#####9.2 Built Distribution
+## 9.2 Built Distribution
 This package can be installed without going through the initial build step. This can be achieved by creating a wheel for the
 project. A wheel is a built package and has a substantially faster install time for the end user. There are three types
 of wheels for python projects:
@@ -262,16 +263,14 @@ Since this project natively supports Python 2 and 3 a universal wheel can be use
 ```
 python setup.py bdist_wheel --universal
 ```
-The `--univeral` flag can also be permanently enabled in `setup.cfg`:
+The `--universal` flag can also be permanently enabled in `setup.cfg`:
 ```
 [bdist_wheel]
 universal=1
 ```
 
-#### Final Comments
+# Final Comments
 The descriptions given above can be used to comply with the minimum requirements in order to publish the project on PyPI.
 For more information please see the following pages:
 * [Python Packaging User Guide](https://python-packaging-user-guide.readthedocs.org/en/latest/)
 * [How to Package Your Python Code](https://python-packaging.readthedocs.org/en/latest/index.html)
-
-
