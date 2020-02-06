@@ -15,13 +15,13 @@ The following points need to be addressed:
 #### 1. Package Structure
 The package must conform to the required PyPI structure before it can be published. This section discusses the files and structure needed to comply with the minimum requirements.
 
-#####1.1 `setup.py`
+##### 1.1 `setup.py`
 Perhaps the most important file in the distribution, the `setup.py` file is used to install the distribution onto the user’s computer. This file is also used for the configuration of various aspects of the distribution.
 
-#####1.2 `setup.cfg`
+##### 1.2 `setup.cfg`
 This is a file that contains the default options that are used in the `setup.py` commands.
 
-#####1.3 `README.rst`
+##### 1.3 `README.rst`
 This is the readme file for the project, although not strictly required it gives information on the goals of the project. The most common file format is reStructuredText using the `.rst` extension.
 This file is also automatically rendered by pages like GitHub.
 
